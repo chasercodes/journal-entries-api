@@ -29,5 +29,15 @@ module JournalEntriesApi
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
     config.autoload_paths << Rails.root.join("app/services")
+
+    # Allos frontend url for CORS
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins "http://localhost:3001"
+        resource "*",
+                 headers: :any,
+                 methods: [:get, :post, :options]
+      end
+    end
   end
 end

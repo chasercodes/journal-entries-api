@@ -1,15 +1,15 @@
 class JournalEntryService
   def self.generate(month)
-    start_date = DateTime.parse(month).beginning_of_month
+    start_date = DateTime.parse(month + "-01").beginning_of_month
     end_date = start_date.end_of_month
 
     orders = Order.where(ordered_at: start_date..end_date)
     payments = Payment.where(paid_at: start_date..end_date)
 
-    sales = orders.sum("price_per_item * quantity")
-    shipping = orders.sum(:shipping)
+    sales = orders.sum("price_per_item * quantity").to_f
+    shipping = orders.sum(:shipping).to_f
     taxes = sales * orders.average(:tax_rate).to_f
-    payments_total = payments.sum(:payment_amount)
+    payments_total = payments.sum(:payment_amount).to_f
 
     {
       month: month,
