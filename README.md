@@ -59,3 +59,23 @@ Ensure you have the following installed:
 - **Orders within the same month** are aggregated into a **single journal entry**.
 - **Multiple payments** for an order are summed into a single amount.
 - **Debits and credits are balanced** to adhere to **double-entry accounting**.
+
+---
+
+## **Implementation Decisions & Assumptions**
+
+### **1. Rails API-Only Approach**
+- Chose **Rails API-only mode** for a clean separation between backend and frontend.
+- Keeps the system **lightweight and optimized** for handling API requests.
+
+### **2. Data Storage & Aggregation**
+- Used **PostgreSQL** for reliable storage and efficient query performance.
+- Implemented **JournalEntryService** to handle **aggregation logic separately**, ensuring **modular and maintainable code**.
+
+### **3. CORS Handling**
+- Configured **`rack-cors` middleware** to allow cross-origin requests from the frontend.
+- Ensured proper headers for API access.
+
+### **4. Data Import**
+- Created a **Rake task** to import CSV data into the database.
+- Allows flexibility if the dataset grows or needs adjustments.
